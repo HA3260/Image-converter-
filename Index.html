@@ -1,0 +1,166 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pro Image Converter</title><style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui;}
+body{
+  background: radial-gradient(circle at top,#0f2027,#203a43,#2c5364);
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#fff;
+}
+
+.container{
+  width:360px;
+  padding:25px;
+  border-radius:25px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(20px);
+  box-shadow:0 20px 40px rgba(0,0,0,0.5);
+  text-align:center;
+  animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(20px);} 
+  to{opacity:1;transform:translateY(0);} 
+}
+
+h1{
+  font-size:22px;
+  margin-bottom:15px;
+  background:linear-gradient(45deg,#00c6ff,#ff00cc);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.drop-area{
+  border:2px dashed rgba(255,255,255,0.3);
+  padding:25px;
+  border-radius:15px;
+  margin:15px 0;
+  cursor:pointer;
+  transition:0.3s;
+}
+.drop-area:hover{
+  border-color:#00c6ff;
+  background:rgba(255,255,255,0.05);
+}
+
+button{
+  margin:8px;
+  padding:10px 15px;
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(45deg,#00c6ff,#0072ff);
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+button:hover{
+  transform:scale(1.05);
+}
+
+.slider{
+  width:100%;
+  margin-top:10px;
+}
+
+#preview{
+  margin-top:15px;
+  max-width:100%;
+  border-radius:10px;
+  display:none;
+}
+
+.download{
+  display:none;
+  margin-top:15px;
+  text-decoration:none;
+  color:#fff;
+  background:#ff00cc;
+  padding:10px;
+  border-radius:10px;
+  display:inline-block;
+}
+
+.toggle{
+  margin-top:10px;
+  cursor:pointer;
+  font-size:14px;
+  opacity:0.7;
+}
+</style></head><body>
+<div class="container">
+  <h1>PNG ↔ JPG Pro</h1>  <div class="drop-area" onclick="fileInput.click()">
+    <p>Tap or Drop Image</p>
+    <input type="file" id="fileInput" hidden accept="image/png, image/jpeg">
+  </div>  <img id="preview" />  <p>Quality</p>
+  <input type="range" min="0.3" max="1" step="0.1" value="0.9" id="quality" class="slider">  <div>
+    <button onclick="convert('png')">To PNG</button>
+    <button onclick="convert('jpeg')">To JPG</button>
+  </div><a id="download" class="download">Download</a>
+
+  <div class="toggle" onclick="toggleTheme()">Toggle Theme</div>
+</div><script>
+let file;
+const input = document.getElementById('fileInput');
+const preview = document.getElementById('preview');
+
+input.onchange = () => {
+  file = input.files[0];
+  preview.src = URL.createObjectURL(file);
+  preview.style.display = 'block';
+};
+
+function convert(type){
+  if(!file) return alert('Upload image first');
+
+  const img = new Image();
+  const reader = new FileReader();
+
+  reader.onload = e => img.src = e.target.result;
+
+  img.onload = () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = img.width;
+    canvas.height = img.height;
+
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img,0,0);
+
+    const quality = document.getElementById('quality').value;
+    const url = canvas.toDataURL('image/'+type, quality);
+
+    const link = document.getElementById('download');
+    link.href = url;
+    link.download = 'converted.'+type;
+    link.style.display = 'inline-block';
+  }
+
+  reader.readAsDataURL(file);
+}
+
+function toggleTheme(){
+  document.body.classList.toggle('light');
+  if(document.body.classList.contains('light')){
+    document.body.style.background = '#f5f5f5';
+    document.body.style.color = '#000';
+  } else {
+    document.body.style.background = 'radial-gradient(circle at top,#0f2027,#203a43,#2c5364)';
+    document.body.style.color = '#fff';
+  }
+}
+</script></body>
+</html><!--
+🔥 FEATURES ADDED:
+- Drag & drop style UI
+- Image preview
+- Compression slider
+- Smooth animation
+- Theme toggle
+- Premium modern design
+-->
